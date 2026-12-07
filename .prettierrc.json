@@ -1,0 +1,15 @@
+{
+  "semi": false,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "printWidth": 120,
+  "arrowParens": "always",
+  "endOfLine": "lf",
+  "vueIndentScriptAndStyle": false,
+  "overrides": [
+    {
+      "files": ["playwright/**/*.ts", "playwright.config.ts", "**/*.test.ts", "test-utils/**/*.ts"],
+      "options": { "semi": true }
+    }
+  ]
+}

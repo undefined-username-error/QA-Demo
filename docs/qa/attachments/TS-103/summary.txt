@@ -1,0 +1,6 @@
+Order ORD-1001: 3 × product 1
+Stock before the order: 12
+Stock after the order: 9
+Stock after the admin cancelled: 9 (expected 12)
+Status history: pending → paid → cancelled → delivered → pending
+Final status: pending

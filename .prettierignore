@@ -1,0 +1,15 @@
+node_modules
+.nuxt
+.output
+.data
+dist
+coverage
+test-results
+playwright-report
+blob-report
+monocart-report
+allure-results
+allure-report
+package-lock.json
+*.log
+site

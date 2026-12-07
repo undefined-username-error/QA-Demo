@@ -1,0 +1,3 @@
+Empty state shown: true
+Empty state text: Your cart is empty | Browse the shop and add something you like. | Continue shopping
+Checkout button shown: false

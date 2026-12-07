@@ -1,0 +1,14 @@
+// Commit messages must follow Conventional Commits, e.g. "feat: add cart page" or "test(api): cover login".
+// https://www.conventionalcommits.org
+export default {
+  extends: ['@commitlint/config-conventional'],
+  rules: {
+    'type-enum': [
+      2,
+      'always',
+      ['build', 'chore', 'ci', 'docs', 'feat', 'fix', 'perf', 'refactor', 'revert', 'style', 'test'],
+    ],
+    'subject-case': [0],
+    'header-max-length': [2, 'always', 100],
+  },
+}

@@ -1,0 +1,44 @@
+# Nuxt
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Dependencies
+node_modules
+
+# Logs
+dev.log
+logs
+*.log
+
+# Misc
+*.tsbuildinfo
+.DS_Store
+.fleet
+.idea
+.vscode/*
+!.vscode/extensions.json
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/monocart-report/
+/allure-results/
+/allure-report/
+
+# Vitest
+/coverage/
+
+# Built QA documentation pages
+site

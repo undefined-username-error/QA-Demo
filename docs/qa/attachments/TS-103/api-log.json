@@ -1,0 +1,325 @@
+[
+  {
+    "who": "admin",
+    "request": {
+      "method": "GET",
+      "url": "/api/products/1",
+      "body": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": 1,
+        "name": "ProBook 14 Ultra",
+        "stock": 12
+      }
+    }
+  },
+  {
+    "who": "customer",
+    "request": {
+      "method": "POST",
+      "url": "/api/cart/items",
+      "body": {
+        "productId": 1,
+        "quantity": 3
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "items": [
+          {
+            "productId": 1,
+            "name": "ProBook 14 Ultra",
+            "price": 1169.1,
+            "quantity": 3,
+            "lineTotal": 3507.3,
+            "stock": 12,
+            "category": "laptops",
+            "color": "#3F51B5"
+          }
+        ],
+        "itemCount": 3,
+        "subtotal": 3507.3
+      }
+    }
+  },
+  {
+    "who": "customer",
+    "request": {
+      "method": "POST",
+      "url": "/api/orders",
+      "body": {
+        "shippingAddress": {
+          "fullName": "Taylor Tester",
+          "street": "1 Automation Avenue",
+          "city": "Testville",
+          "zip": "10001",
+          "country": "United States",
+          "phone": "+1 555 0142"
+        },
+        "deliveryMethod": "standard",
+        "payment": {
+          "cardholder": "Taylor Tester",
+          "cardNumber": "4242 4242 4242 4242",
+          "expiry": "12/99",
+          "cvc": "123"
+        }
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "ORD-1001",
+        "userId": 2,
+        "customerEmail": "customer@techstore.dev",
+        "items": [
+          {
+            "productId": 1,
+            "name": "ProBook 14 Ultra",
+            "price": 1169.1,
+            "quantity": 3,
+            "lineTotal": 3507.3,
+            "stock": 12,
+            "category": "laptops",
+            "color": "#3F51B5"
+          }
+        ],
+        "subtotal": 3507.3,
+        "discount": 0,
+        "couponCode": null,
+        "shippingCost": 0,
+        "total": 3507.3,
+        "deliveryMethod": "standard",
+        "shippingAddress": {
+          "fullName": "Taylor Tester",
+          "street": "1 Automation Avenue",
+          "city": "Testville",
+          "zip": "10001",
+          "country": "United States",
+          "phone": "+1 555 0142"
+        },
+        "paymentLast4": "4242",
+        "status": "paid",
+        "history": [
+          {
+            "status": "pending",
+            "date": "2026-12-03T15:11:17.138Z"
+          },
+          {
+            "status": "paid",
+            "date": "2026-12-03T15:11:17.138Z"
+          }
+        ],
+        "notes": "",
+        "createdAt": "2026-12-03T15:11:17.138Z"
+      }
+    }
+  },
+  {
+    "who": "admin",
+    "request": {
+      "method": "GET",
+      "url": "/api/products/1",
+      "body": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": 1,
+        "name": "ProBook 14 Ultra",
+        "stock": 9
+      }
+    }
+  },
+  {
+    "who": "admin (dashboard)",
+    "request": {
+      "method": "PATCH",
+      "url": "/api/orders/ORD-1001/status",
+      "body": {
+        "status": "cancelled"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "ORD-1001",
+        "status": "cancelled",
+        "history": [
+          {
+            "status": "pending",
+            "date": "2026-12-03T15:11:17.138Z"
+          },
+          {
+            "status": "paid",
+            "date": "2026-12-03T15:11:17.138Z"
+          },
+          {
+            "status": "cancelled",
+            "date": "2026-12-03T15:11:19.521Z"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "who": "admin",
+    "request": {
+      "method": "GET",
+      "url": "/api/products/1",
+      "body": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": 1,
+        "name": "ProBook 14 Ultra",
+        "stock": 9
+      }
+    }
+  },
+  {
+    "who": "admin",
+    "request": {
+      "method": "PATCH",
+      "url": "/api/orders/ORD-1001/status",
+      "body": {
+        "status": "delivered"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "ORD-1001",
+        "userId": 2,
+        "customerEmail": "customer@techstore.dev",
+        "items": [
+          {
+            "productId": 1,
+            "name": "ProBook 14 Ultra",
+            "price": 1169.1,
+            "quantity": 3,
+            "lineTotal": 3507.3,
+            "stock": 12,
+            "category": "laptops",
+            "color": "#3F51B5"
+          }
+        ],
+        "subtotal": 3507.3,
+        "discount": 0,
+        "couponCode": null,
+        "shippingCost": 0,
+        "total": 3507.3,
+        "deliveryMethod": "standard",
+        "shippingAddress": {
+          "fullName": "Taylor Tester",
+          "street": "1 Automation Avenue",
+          "city": "Testville",
+          "zip": "10001",
+          "country": "United States",
+          "phone": "+1 555 0142"
+        },
+        "paymentLast4": "4242",
+        "status": "delivered",
+        "history": [
+          {
+            "status": "pending",
+            "date": "2026-12-03T15:11:17.138Z"
+          },
+          {
+            "status": "paid",
+            "date": "2026-12-03T15:11:17.138Z"
+          },
+          {
+            "status": "cancelled",
+            "date": "2026-12-03T15:11:19.521Z"
+          },
+          {
+            "status": "delivered",
+            "date": "2026-12-03T15:11:19.856Z"
+          }
+        ],
+        "notes": "",
+        "createdAt": "2026-12-03T15:11:17.138Z"
+      }
+    }
+  },
+  {
+    "who": "admin (dashboard)",
+    "request": {
+      "method": "PATCH",
+      "url": "/api/orders/ORD-1001/status",
+      "body": {
+        "status": "pending"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "ORD-1001",
+        "status": "pending",
+        "history": [
+          {
+            "status": "pending",
+            "date": "2026-12-03T15:11:17.138Z"
+          },
+          {
+            "status": "paid",
+            "date": "2026-12-03T15:11:17.138Z"
+          },
+          {
+            "status": "cancelled",
+            "date": "2026-12-03T15:11:19.521Z"
+          },
+          {
+            "status": "delivered",
+            "date": "2026-12-03T15:11:19.856Z"
+          },
+          {
+            "status": "pending",
+            "date": "2026-12-03T15:11:21.470Z"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "who": "admin",
+    "request": {
+      "method": "GET",
+      "url": "/api/orders/ORD-1001",
+      "body": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "ORD-1001",
+        "status": "pending",
+        "history": [
+          {
+            "status": "pending",
+            "date": "2026-12-03T15:11:17.138Z"
+          },
+          {
+            "status": "paid",
+            "date": "2026-12-03T15:11:17.138Z"
+          },
+          {
+            "status": "cancelled",
+            "date": "2026-12-03T15:11:19.521Z"
+          },
+          {
+            "status": "delivered",
+            "date": "2026-12-03T15:11:19.856Z"
+          },
+          {
+            "status": "pending",
+            "date": "2026-12-03T15:11:21.470Z"
+          }
+        ]
+      }
+    }
+  }
+]

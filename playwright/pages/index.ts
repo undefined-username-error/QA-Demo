@@ -1,0 +1,11 @@
+export { AdminProductsPage } from './admin/products.page';
+export { CartPage } from './cart.page';
+export { CatalogPage } from './catalog.page';
+export { CheckoutPage } from './checkout.page';
+export { ErrorPage } from './error.page';
+export { LoginPage } from './login.page';
+export { OrderPage } from './order.page';
+export { ProductPage } from './product.page';
+export { ProfilePage } from './profile.page';
+export { RegisterPage } from './register.page';
+export { WishlistPage } from './wishlist.page';

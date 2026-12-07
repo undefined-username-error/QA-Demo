@@ -1,0 +1,26 @@
+name: Upload the reports
+description: Uploads the Playwright blob, the Monocart report and the Allure results of one job, for the merge job.
+
+inputs:
+  name:
+    description: A name for the job, such as desktop-1
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/upload-artifact@v7
+      with:
+        name: blob-report-${{ inputs.name }}
+        path: blob-report/
+        retention-days: 7
+    - uses: actions/upload-artifact@v7
+      with:
+        name: monocart-report-${{ inputs.name }}
+        path: monocart-report/
+        retention-days: 7
+    - uses: actions/upload-artifact@v7
+      with:
+        name: allure-results-${{ inputs.name }}
+        path: allure-results/
+        retention-days: 7

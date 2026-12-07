@@ -1,0 +1,83 @@
+[
+  {
+    "note": "logout from another tab",
+    "request": {
+      "method": "POST",
+      "url": "/api/auth/logout"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "success": true
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/orders",
+      "body": {
+        "shippingAddress": {
+          "fullName": "Taylor Tester",
+          "street": "1 Automation Avenue",
+          "city": "Testville",
+          "zip": "10001",
+          "country": "United States",
+          "phone": "+1 555 0142"
+        },
+        "deliveryMethod": "standard",
+        "payment": {
+          "cardholder": "Taylor Tester",
+          "cardNumber": "4242 4242 4242 4242",
+          "expiry": "12/99",
+          "cvc": "123"
+        },
+        "notes": ""
+      }
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": true,
+        "url": "/api/orders",
+        "statusCode": 401,
+        "statusMessage": "Unauthorized",
+        "message": "You must be logged in."
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "url": "/api/orders",
+      "body": {
+        "shippingAddress": {
+          "fullName": "Taylor Tester",
+          "street": "1 Automation Avenue",
+          "city": "Testville",
+          "zip": "10001",
+          "country": "United States",
+          "phone": "+1 555 0142"
+        },
+        "deliveryMethod": "standard",
+        "payment": {
+          "cardholder": "Taylor Tester",
+          "cardNumber": "4242 4242 4242 4242",
+          "expiry": "12/99",
+          "cvc": "123"
+        },
+        "notes": ""
+      }
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": true,
+        "url": "/api/orders",
+        "statusCode": 401,
+        "statusMessage": "Unauthorized",
+        "message": "You must be logged in."
+      }
+    }
+  }
+]

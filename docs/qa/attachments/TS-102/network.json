@@ -1,0 +1,44 @@
+[
+  {
+    "note": "real cart on the server before the page opens",
+    "request": {
+      "method": "GET",
+      "url": "/api/cart"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "productId": 1,
+            "name": "ProBook 14 Ultra",
+            "price": 1169.1,
+            "quantity": 2,
+            "lineTotal": 2338.2,
+            "stock": 12,
+            "category": "laptops",
+            "color": "#3F51B5"
+          }
+        ],
+        "itemCount": 2,
+        "subtotal": 2338.2
+      }
+    }
+  },
+  {
+    "note": "mocked failure seen by the page",
+    "request": {
+      "method": "GET",
+      "url": "/api/cart",
+      "body": null
+    },
+    "response": {
+      "status": 500,
+      "body": {
+        "statusCode": 500,
+        "statusMessage": "Internal Server Error",
+        "message": "Simulated failure"
+      }
+    }
+  }
+]

@@ -1,0 +1,102 @@
+{
+  "name": "qa-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TechStore demo app (Nuxt + Vuetify) with an in-memory REST API, built as the system under test for a Playwright QA automation framework.",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "start": "node .output/server/index.mjs",
+    "typecheck": "nuxt typecheck",
+    "postinstall": "nuxt prepare",
+    "test": "playwright test",
+    "test:desktop": "playwright test --project=desktop",
+    "test:mobile": "playwright test --project=mobile",
+    "test:e2e": "playwright test tests/e2e",
+    "test:api": "playwright test --project=api",
+    "test:a11y": "playwright test tests/a11y",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:critical": "playwright test --grep @critical",
+    "test:regression": "playwright test --grep @regression",
+    "test:performance": "PERF=1 playwright test tests/performance --project=desktop",
+    "test:flaky": "playwright test --repeat-each=3 --retries=1 --fail-on-flaky-tests --grep-invert @performance",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report",
+    "test:report:monocart": "npx monocart show-report monocart-report/index.html",
+    "test:report:allure": "allure generate allure-results --clean --output allure-report && allure open allure-report",
+    "test:e2e:coverage": "COVERAGE=1 playwright test tests/e2e --project=desktop",
+    "docs:build": "node scripts/build-docs.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@mdi/font": "^7.4.47",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.46",
+    "vue-router": "^5.6.0",
+    "vuetify": "^4.3.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@nuxt/eslint": "^1.17.0",
+    "@nuxt/test-utils": "^4.4.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/eslint-plugin": "^1.6.28",
+    "@vue/test-utils": "^2.6.0",
+    "allure": "^3.33.0",
+    "allure-playwright": "^3.15.0",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-playwright": "^2.12.2",
+    "happy-dom": "^21.0.4",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "marked": "18.4.0",
+    "monocart-reporter": "^2.15.1",
+    "prettier": "^3.10.1",
+    "sass": "^1.108.2",
+    "typescript": "^6.0.3",
+    "vite-plugin-vuetify": "^2.1.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
+  },
+  "engines": {
+    "node": ">=22.22.3"
+  },
+  "overrides": {
+    "readdir-glob": {
+      "minimatch": "^11.0.1"
+    },
+    "js-beautify": {
+      "editorconfig": "^4.0.2",
+      "glob": "^14.0.6"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.1.0"
+    },
+    "allure": {
+      "glob": "^14.0.6"
+    },
+    "@allurereport/ci": {
+      "glob": "^14.0.6"
+    },
+    "@allurereport/core": {
+      "glob": "^14.0.6"
+    }
+  }
+}

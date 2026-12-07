@@ -1,0 +1,15 @@
+{
+  // TypeScript settings for the Vitest config and the server test helpers. The tests belong to Nuxt's own projects.
+  "extends": "./.nuxt/tsconfig.server.json",
+  "compilerOptions": {
+    "types": ["node", "vite/client"]
+  },
+  "include": [
+    ".nuxt/types/nitro-nuxt.d.ts",
+    ".nuxt/types/nitro.d.ts",
+    "shared/**/*.d.ts",
+    "test-utils/server/**/*.ts",
+    "vitest.config.ts"
+  ],
+  "exclude": ["node_modules"]
+}

@@ -1,0 +1,42 @@
+html {
+  overflow-y: auto;
+}
+
+/* Vuetify makes these texts too light for WCAG AA */
+.v-breadcrumbs-item--disabled,
+.v-card-subtitle,
+.v-list-item-subtitle,
+.v-field:not(.v-field--error) .v-field-label {
+  opacity: var(--v-medium-emphasis-opacity);
+}
+.v-input--disabled .v-input__details {
+  opacity: 1;
+}
+.product-card {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.product-card:hover {
+  transform: translateY(-3px);
+}
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Makes the whole card clickable through the link, while buttons on top keep working */
+.product-card .stretched-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.product-card .above-stretched-link {
+  z-index: 2;
+}
+.product-card .above-stretched-link.v-btn--disabled {
+  pointer-events: auto;
+}

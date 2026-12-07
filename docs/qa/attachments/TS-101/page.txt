@@ -1,0 +1,3 @@
+URL after the retry: /checkout
+Alert text: You must be logged in.
+Place order enabled: true

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TechStore QA</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: Canvas;
+        color: CanvasText;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 48px 20px;
+      }
+      h1 {
+        font-size: 32px;
+        line-height: 1.1;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 32px 0 12px;
+      }
+      p {
+        margin: 0 0 24px;
+        opacity: 0.75;
+      }
+      a {
+        display: block;
+        padding: 16px 20px;
+        margin-bottom: 12px;
+        border: 1px solid;
+        border-radius: 10px;
+        text-decoration: none;
+        color: inherit;
+      }
+      a strong {
+        display: block;
+        font-size: 18px;
+      }
+      a:focus-visible,
+      a:hover {
+        outline: 3px solid #0d7680;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>TechStore QA</h1>
+      <p>QA documentation and the reports of the latest test run on <code>main</code>.</p>
+      <h2>QA documentation</h2>
+      <a href="docs/"
+        ><strong>QA documentation: Checkout with coupon</strong>QA process, feature spec, acceptance criteria, risks,
+        test plan, test design, checklist, traceability, bug reports and the test summary report</a
+      >
+      <h2>Test reports</h2>
+      <a href="playwright/"
+        ><strong>Playwright report</strong>Every test with its steps, screenshots, videos and traces</a
+      >
+      <a href="allure/"><strong>Allure report</strong>Results grouped by feature, with history and categories</a>
+      <a href="monocart/"
+        ><strong>Monocart report</strong>Results in one table, with code coverage when it is collected</a
+      >
+    </main>
+  </body>
+</html>
